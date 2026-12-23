@@ -1,0 +1,26 @@
+name: Go checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test and vet
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Install Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Resolve and verify modules
+        run: go mod tidy
+      - name: Run tests
+        run: go test ./...
+      - name: Run go vet
+        run: go vet ./...
